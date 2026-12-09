@@ -26,8 +26,11 @@ return {
   },
   opts = {
     bigfile = { enabled = true },
-    -- Smooth scrolling (replaces neoscroll)
-    scroll = {},
+    -- Smooth scrolling (replaces neoscroll). Slower than the default 200 ms and at a
+    -- constant speed: blur on a hold-type screen grows with how far text moves per refresh.
+    scroll = {
+      animate = { duration = { step = 10, total = 250 }, easing = 'linear' },
+    },
     -- Indent guides (replaces indent-blankline)
     indent = {},
     -- Picker (replaces telescope)

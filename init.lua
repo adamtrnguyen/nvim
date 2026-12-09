@@ -57,6 +57,13 @@ vim.o.cursorline = true
 vim.o.scrolloff = 10
 vim.o.confirm = true
 
+-- Inside tmux, synchronized output makes tmux repaint the whole pane on every scroll
+-- step instead of using the scroll region (tmux/tmux#5617), so it is off there.
+-- Outside tmux it stays on. Undo: delete this block, or `:set termsync` for one session.
+if vim.env.TMUX then
+  vim.o.termsync = false
+end
+
 -- 0.12 features
 vim.o.pumborder = 'single'     -- border on completion popup
 
