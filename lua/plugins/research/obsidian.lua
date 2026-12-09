@@ -6,7 +6,7 @@ return {
   -- 2026-06-04 while this community fork is pushed to daily. Not archived,
   -- just no longer where the work happens.
   'obsidian-nvim/obsidian.nvim',
-  version = '*',
+  version = '3.*',
   ft = 'markdown',
   -- Not every machine has the vault. obsidian.nvim refuses to set up without
   -- a workspace ("At least one workspace is required!"), so where the folder

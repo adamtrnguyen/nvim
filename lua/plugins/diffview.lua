@@ -1,5 +1,6 @@
 return {
-  'sindrets/diffview.nvim',
+  'dlyongemallo/diffview-plus.nvim',
+  version = '*',
   cmd = { 'DiffviewOpen', 'DiffviewFileHistory' },
   keys = {
     { '<leader>gd', '<cmd>DiffviewOpen<cr>', desc = 'Git diff view' },

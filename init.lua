@@ -75,13 +75,8 @@ vim.api.nvim_create_autocmd('UIEnter', {
   end,
 })
 
--- Auto-reload files changed outside of nvim
+-- Auto-reload files changed outside of nvim (0.13+ uses native libuv fs watchers)
 vim.o.autoread = true
-vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold' }, {
-  desc = 'Auto-reload files changed on disk',
-  group = vim.api.nvim_create_augroup('autoreload', { clear = true }),
-  command = 'silent! checktime',
-})
 
 -- [[ Keymaps ]]
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
@@ -109,7 +104,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 

@@ -22,7 +22,7 @@ If you are experiencing issues, please make sure you have the latest versions.
 ### Install External Dependencies
 
 External Requirements:
-- Neovim 0.12 or later (`init.lua` sets 0.12 options such as `pumborder`)
+- Neovim 0.13 or later (`init.lua` uses 0.13 APIs such as `vim.hl.hl_op`, `ui2`, and native fs-watcher `autoread`)
 - Basic utils: `git`, `make`, `unzip`, C Compiler (`gcc`)
 - The [tree-sitter](https://github.com/tree-sitter/tree-sitter) CLI, 0.26.1 or later (nvim-treesitter `main` builds parsers with it)
 - [ripgrep](https://github.com/BurntSushi/ripgrep#installation),
