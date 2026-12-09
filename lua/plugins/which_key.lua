@@ -47,6 +47,7 @@ return { -- Useful plugin to show you pending keybinds.
       { '<leader>s', group = '[S]earch' },
       { '<leader>t', group = '[T]oggle' },
       { '<leader>c', group = '[C]laude Code' },
+      { '<leader>i', group = 'A[I] (Sidekick)' },
       { '<leader>p', group = 'Competitive [P]rogramming' },
       { '<leader>r', group = '[R]un' },
       { '<leader>x', group = 'Diagnostics (Trouble)' },
