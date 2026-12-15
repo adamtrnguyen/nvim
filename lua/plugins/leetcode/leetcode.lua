@@ -1,5 +1,7 @@
 return {
   'kawre/leetcode.nvim',
+  cmd = 'Leet',
+  lazy = vim.fn.argv(0, -1) ~= 'leetcode.nvim',
   -- auto-update the HTML parser if nvim-treesitter is installe
   dependencies = {
     'nvim-lua/plenary.nvim',

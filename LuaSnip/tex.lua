@@ -1,5 +1,5 @@
 local ls = require 'luasnip'
-local s, t, i = ls.snippet, ls.text_node, ls.insert_node
+local s, t, i, c, f = ls.snippet, ls.text_node, ls.insert_node, ls.choice_node, ls.function_node
 
 -- make tex snippets also available in plaintex/latex
 ls.filetype_extend('plaintex', { 'tex' })

@@ -52,15 +52,12 @@ return {
           return
         end
 
-        if vim.tbl_contains(ts.get_installed 'parsers', lang) then
-          attach(args.buf, lang)
-        elseif vim.tbl_contains(available, lang) then
+        if not vim.tbl_contains(ts.get_installed 'parsers', lang) and vim.tbl_contains(available, lang) then
           -- Install a missing parser the first time its filetype is opened.
           ts.install(lang):await(function()
             attach(args.buf, lang)
           end)
         else
-          -- A parser from elsewhere (bundled with Neovim, or another plugin).
           attach(args.buf, lang)
         end
       end,

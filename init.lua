@@ -33,10 +33,10 @@ vim.g.clipboard = {
   },
   paste = {
     ['+'] = function()
-      return { vim.fn.split(vim.fn.getreg '', '\n'), vim.fn.getregtype '' }
+      return { vim.fn.getreg('', 1, true), vim.fn.getregtype '' }
     end,
     ['*'] = function()
-      return { vim.fn.split(vim.fn.getreg '', '\n'), vim.fn.getregtype '' }
+      return { vim.fn.getreg('', 1, true), vim.fn.getregtype '' }
     end,
   },
 }
@@ -51,7 +51,7 @@ vim.o.timeoutlen = 300
 vim.o.splitright = true
 vim.o.splitbelow = true
 vim.o.list = true
-vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+vim.o.listchars = 'tab:» ,trail:·,nbsp:␣'
 vim.o.inccommand = 'split'
 vim.o.cursorline = true
 vim.o.scrolloff = 10
@@ -65,13 +65,13 @@ if vim.env.TMUX then
 end
 
 -- 0.12 features
-vim.o.pumborder = 'single'     -- border on completion popup
+vim.o.pumborder = 'single' -- border on completion popup
 
 -- 0.12 ui2: new cmdline/messages UI (no more "Press ENTER")
 vim.api.nvim_create_autocmd('UIEnter', {
   once = true,
   callback = function()
-    require('vim._core.ui2').enable({})
+    require('vim._core.ui2').enable {}
   end,
 })
 
@@ -85,24 +85,32 @@ vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' }
 
 -- Diagnostic navigation (vim.diagnostic.jump — replaces deprecated goto_next/goto_prev)
 vim.keymap.set('n', ']e', function()
-  vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })
+  vim.diagnostic.jump { count = 1, severity = vim.diagnostic.severity.ERROR }
 end, { desc = 'Next [E]rror' })
 vim.keymap.set('n', '[e', function()
-  vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR })
+  vim.diagnostic.jump { count = -1, severity = vim.diagnostic.severity.ERROR }
 end, { desc = 'Prev [E]rror' })
 vim.keymap.set('n', ']w', function()
-  vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.WARN })
+  vim.diagnostic.jump { count = 1, severity = vim.diagnostic.severity.WARN }
 end, { desc = 'Next [W]arning' })
 vim.keymap.set('n', '[w', function()
-  vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.WARN })
+  vim.diagnostic.jump { count = -1, severity = vim.diagnostic.severity.WARN }
 end, { desc = 'Prev [W]arning' })
+
+-- Built-in Undotree (Neovim 0.12+ optional package; loaded on first use)
+vim.keymap.set('n', '<leader>u', function()
+  if vim.fn.exists ':Undotree' == 0 then
+    vim.cmd.packadd 'nvim.undotree'
+  end
+  vim.cmd.Undotree()
+end, { desc = 'Toggle [U]ndotree' })
 
 -- NOTE: <C-hjkl> window nav is handled by vim-tmux-navigator plugin
 
 -- [[ Autocommands ]]
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
-  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+  group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
   callback = function()
     vim.hl.hl_op()
   end,
@@ -119,7 +127,11 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
-  { import = 'plugins' },
+  { import = 'plugins.navigation' },
+  { import = 'plugins.coding' },
+  { import = 'plugins.git' },
+  { import = 'plugins.ai' },
+  { import = 'plugins.ui' },
   { import = 'plugins.leetcode' },
   { import = 'plugins.research' },
 }, {

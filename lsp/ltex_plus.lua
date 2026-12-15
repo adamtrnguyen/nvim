@@ -15,7 +15,7 @@ return {
       disabledRules = {
         ['en-US'] = {
           'MORFOLOGIK_RULE_EN_US', -- spell checking (handled by Neovim spell)
-          'WHITESPACE_RULE',       -- whitespace formatting
+          'WHITESPACE_RULE', -- whitespace formatting
         },
       },
       latex = {

@@ -8,7 +8,7 @@ return {
     ------------------------------------------------------------------
     vim.g.maplocalleader = ' ' -- so <Space>ll, <Space>lv, etc.
     vim.g.vimtex_syntax_enabled = 1
-    vim.opt.conceallevel = 0 -- show raw LaTeX; set 2 if you prefer pretty math
+    vim.o.conceallevel = 0 -- show raw LaTeX; set 2 if you prefer pretty math
 
     ------------------------------------------------------------------
     -- Viewer: Skim (forward + inverse search)

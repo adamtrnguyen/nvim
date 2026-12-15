@@ -34,7 +34,7 @@ end
 ---virtualenv has one, otherwise `name` from PATH (Mason's).
 ---@param name string
 ---@param args string[]
----@return fun(dispatchers: vim.lsp.rpc.Dispatchers, config: vim.lsp.ClientConfig): vim.lsp.rpc.PublicClient
+---@return fun(dispatchers: vim.lsp.rpc.Dispatchers, config: vim.lsp.ClientConfig): vim.lsp.rpc.Client
 function M.lsp_cmd(name, args)
   return function(dispatchers, config)
     local cmd = { M.find(config.root_dir, name) or name }

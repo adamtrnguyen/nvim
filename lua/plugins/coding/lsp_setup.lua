@@ -1,5 +1,7 @@
 return {
   'mason-org/mason.nvim',
+  event = { 'BufReadPre', 'BufNewFile' },
+  cmd = { 'Mason', 'MasonInstall', 'MasonUpdate', 'MasonLog', 'MasonUninstall', 'MasonUninstallAll' },
   dependencies = {
     'WhoIsSethDaniel/mason-tool-installer.nvim',
     { 'j-hui/fidget.nvim', opts = {} },
@@ -16,14 +18,18 @@ return {
     local inlay_hints = true
     vim.lsp.inlay_hint.enable(inlay_hints)
     vim.api.nvim_create_autocmd('InsertEnter', {
-      callback = function() vim.lsp.inlay_hint.enable(false) end,
+      callback = function()
+        vim.lsp.inlay_hint.enable(false)
+      end,
     })
     vim.api.nvim_create_autocmd('InsertLeave', {
-      callback = function() vim.lsp.inlay_hint.enable(inlay_hints) end,
+      callback = function()
+        vim.lsp.inlay_hint.enable(inlay_hints)
+      end,
     })
 
     vim.api.nvim_create_autocmd('LspAttach', {
-      group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
+      group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
       callback = function(event)
         local map = function(keys, func, desc, mode)
           mode = mode or 'n'
@@ -34,18 +40,28 @@ return {
         -- are Neovim 0.11 defaults — no need to map them
 
         -- Override with snacks.picker for richer UI
-        map('grd', function() Snacks.picker.lsp_definitions() end, '[G]oto [D]efinition')
-        map('gri', function() Snacks.picker.lsp_implementations() end, '[G]oto [I]mplementation')
-        map('gO', function() Snacks.picker.lsp_symbols() end, 'Open Document Symbols')
-        map('gW', function() Snacks.picker.lsp_workspace_symbols() end, 'Open Workspace Symbols')
-        map('grt', function() Snacks.picker.lsp_type_definitions() end, '[G]oto [T]ype Definition')
+        map('grd', function()
+          Snacks.picker.lsp_definitions()
+        end, '[G]oto [D]efinition')
+        map('gri', function()
+          Snacks.picker.lsp_implementations()
+        end, '[G]oto [I]mplementation')
+        map('gO', function()
+          Snacks.picker.lsp_symbols()
+        end, 'Open Document Symbols')
+        map('gW', function()
+          Snacks.picker.lsp_workspace_symbols()
+        end, 'Open Workspace Symbols')
+        map('grt', function()
+          Snacks.picker.lsp_type_definitions()
+        end, '[G]oto [T]ype Definition')
 
         -- Not set up here on purpose: highlighting the references under the
         -- cursor is done by snacks.words (snacks.lua), and LSP document colors
         -- are on by default since Neovim 0.12.
 
         local client = vim.lsp.get_client_by_id(event.data.client_id)
-        if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
+        if client and client:supports_method('textDocument/inlayHint', event.buf) then
           map('<leader>th', function()
             inlay_hints = not inlay_hints
             vim.lsp.inlay_hint.enable(inlay_hints)
@@ -72,7 +88,7 @@ return {
     -- Enable native LSP servers (configured in lsp/*.lua)
     -- Python has two type servers and each buffer gets one: ty where the repo pins
     -- it in its virtualenv, basedpyright everywhere else (lsp/ty.lua).
-    vim.lsp.enable({ 'basedpyright', 'ty', 'ruff', 'ts_ls', 'yamlls', 'lua_ls', 'clangd', 'texlab', 'ltex_plus' })
+    vim.lsp.enable { 'basedpyright', 'ty', 'ruff', 'ts_ls', 'yamlls', 'lua_ls', 'clangd', 'texlab', 'ltex_plus' }
 
     -- Ensure tools are installed via Mason
     require('mason-tool-installer').setup {

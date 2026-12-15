@@ -34,7 +34,7 @@ return {
     {
       '<leader>is',
       function()
-        require('sidekick.cli').select({ filter = { installed = true } })
+        require('sidekick.cli').select { filter = { installed = true } }
       end,
       desc = 'Sidekick select CLI (agy/claude/opencode)',
     },
@@ -48,7 +48,7 @@ return {
     {
       '<leader>it',
       function()
-        require('sidekick.cli').send({ msg = '{this}' })
+        require('sidekick.cli').send { msg = '{this}' }
       end,
       mode = { 'n', 'x' },
       desc = 'Send cursor/selection ({this})',
@@ -56,14 +56,14 @@ return {
     {
       '<leader>if',
       function()
-        require('sidekick.cli').send({ msg = '{file}' })
+        require('sidekick.cli').send { msg = '{file}' }
       end,
       desc = 'Send current file ({file})',
     },
     {
       '<leader>iv',
       function()
-        require('sidekick.cli').send({ msg = '{selection}' })
+        require('sidekick.cli').send { msg = '{selection}' }
       end,
       mode = 'x',
       desc = 'Send visual selection ({selection})',
@@ -79,21 +79,21 @@ return {
     {
       '<leader>ia',
       function()
-        require('sidekick.cli').toggle({ name = 'agy', focus = true })
+        require('sidekick.cli').toggle { name = 'agy', focus = true }
       end,
       desc = 'Toggle agy pane',
     },
     {
       '<leader>ic',
       function()
-        require('sidekick.cli').toggle({ name = 'claude', focus = true })
+        require('sidekick.cli').toggle { name = 'claude', focus = true }
       end,
       desc = 'Toggle claude pane',
     },
     {
       '<leader>io',
       function()
-        require('sidekick.cli').toggle({ name = 'opencode', focus = true })
+        require('sidekick.cli').toggle { name = 'opencode', focus = true }
       end,
       desc = 'Toggle opencode pane',
     },

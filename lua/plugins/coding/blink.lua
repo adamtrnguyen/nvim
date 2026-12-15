@@ -6,8 +6,6 @@ return {
     'L3MON4D3/LuaSnip', -- version, build and setup live in lua_snip.lua
     'folke/lazydev.nvim',
   },
-  --- @module 'blink.cmp'
-  --- @type blink.cmp.Config
   opts = {
     keymap = { preset = 'default' },
     appearance = { nerd_font_variant = 'mono' },
