@@ -1,13 +1,6 @@
 -- Buffer-native multi-file search & replace (ripgrep + ast-grep).
 local function resolve_ast_grep()
-  local ok, repo_venv = pcall(require, 'repo_venv')
-  if ok and type(repo_venv) == 'table' then
-    local venv_bin = repo_venv.find(vim.fn.getcwd(), 'ast-grep')
-    if venv_bin then
-      return venv_bin
-    end
-  end
-  return 'ast-grep'
+  return require('repo_venv').find(vim.fn.getcwd(), 'ast-grep') or 'ast-grep'
 end
 
 return {

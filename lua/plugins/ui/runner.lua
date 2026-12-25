@@ -1,4 +1,6 @@
 -- Script runner using snacks.nvim terminal (stays inside neovim, toggleable)
+local RUNNER_OPTS = { win = { position = 'bottom', height = 0.3 } }
+
 return {
   'folke/snacks.nvim',
   optional = true,
@@ -11,9 +13,7 @@ return {
           vim.notify('No file to run', vim.log.levels.WARN)
           return
         end
-        Snacks.terminal.toggle('uv run python ' .. vim.fn.shellescape(file), {
-          win = { position = 'bottom', height = 0.3 },
-        })
+        Snacks.terminal.toggle('uv run python ' .. vim.fn.shellescape(file), RUNNER_OPTS)
       end,
       desc = '[R]un file with uv',
     },
@@ -23,9 +23,7 @@ return {
         local file = vim.fn.expand '%:p'
         vim.ui.input({ prompt = 'uv run: ', default = 'python ' .. vim.fn.shellescape(file) }, function(cmd)
           if cmd then
-            Snacks.terminal('uv run ' .. cmd, {
-              win = { position = 'bottom', height = 0.3 },
-            })
+            Snacks.terminal('uv run ' .. cmd, RUNNER_OPTS)
           end
         end)
       end,
@@ -34,9 +32,7 @@ return {
     {
       '<leader>rt',
       function()
-        Snacks.terminal(nil, {
-          win = { position = 'bottom', height = 0.3 },
-        })
+        Snacks.terminal(nil, RUNNER_OPTS)
       end,
       desc = '[R]un [t]erminal (toggle)',
     },

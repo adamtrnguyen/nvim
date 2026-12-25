@@ -1,10 +1,23 @@
 -- lua/plugins/research/obsidian.lua
-local vault = '/Users/adam/Library/CloudStorage/OneDrive-Personal/Obsidian Vault'
+local vault = vim.fs.joinpath(vim.fn.expand '~', 'Library/CloudStorage/OneDrive-Personal/Obsidian Vault')
+
+local function enable_markdown_conceal()
+  vim.wo.conceallevel = 2
+  vim.wo.concealcursor = 'nc'
+end
+
+local function toggle_markdown_conceal()
+  if vim.wo.conceallevel == 0 then
+    enable_markdown_conceal()
+    vim.notify('Conceal enabled', vim.log.levels.INFO)
+  else
+    vim.wo.conceallevel = 0
+    vim.notify('Conceal disabled', vim.log.levels.INFO)
+  end
+end
 
 return {
-  -- Migrated from epwalsh/obsidian.nvim 2026-09-13: upstream's last push was
-  -- 2026-06-04 while this community fork is pushed to daily. Not archived,
-  -- just no longer where the work happens.
+  -- Migrated from epwalsh/obsidian.nvim 2026-09-13: community fork pushed to daily.
   'obsidian-nvim/obsidian.nvim',
   version = '3.*',
   ft = 'markdown',
@@ -30,25 +43,18 @@ return {
   config = function(_, opts)
     require('obsidian').setup(opts)
 
-    -- Default conceal for Markdown
+    -- Apply immediately for the first markdown buffer that triggered `ft = 'markdown'`.
+    if vim.bo.filetype == 'markdown' then
+      enable_markdown_conceal()
+    end
+
     vim.api.nvim_create_autocmd('FileType', {
+      group = vim.api.nvim_create_augroup('obsidian-markdown-conceal', { clear = true }),
       pattern = 'markdown',
-      callback = function()
-        vim.wo.conceallevel = 2
-        vim.wo.concealcursor = 'nc'
-      end,
+      callback = enable_markdown_conceal,
     })
 
-    -- Toggle keymap: <leader>uc
-    vim.keymap.set('n', '<leader>uc', function()
-      if vim.wo.conceallevel == 0 then
-        vim.wo.conceallevel = 2
-        vim.wo.concealcursor = 'nc'
-        print 'Conceal enabled'
-      else
-        vim.wo.conceallevel = 0
-        print 'Conceal disabled'
-      end
-    end, { desc = 'Toggle Obsidian conceal' })
+    -- Mapped under <leader>t ([T]oggle), not <leader>u, to avoid shadowing Undotree.
+    vim.keymap.set('n', '<leader>tc', toggle_markdown_conceal, { desc = '[T]oggle Obsidian [C]onceal' })
   end,
 }

@@ -126,7 +126,7 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-require('lazy').setup({
+require('lazy').setup {
   { import = 'plugins.navigation' },
   { import = 'plugins.coding' },
   { import = 'plugins.git' },
@@ -134,8 +134,6 @@ require('lazy').setup({
   { import = 'plugins.ui' },
   { import = 'plugins.leetcode' },
   { import = 'plugins.research' },
-}, {
-  ui = { icons = {} },
-})
+}
 
 -- vim: ts=2 sts=2 sw=2 et

@@ -1,5 +1,7 @@
 -- Snacks.nvim — consolidated plugin replacing telescope, neoscroll,
 -- indent-blankline, and lazygit.nvim
+local SEARCH_EXCLUDE = { 'node_modules', '.git', '__pycache__', '*.pyc', '*.egg-info', '.venv' }
+
 return {
   'folke/snacks.nvim',
   priority = 1000,
@@ -161,12 +163,8 @@ return {
         end,
       },
       sources = {
-        files = {
-          exclude = { 'node_modules', '.git', '__pycache__', '*.pyc', '*.egg-info', '.venv' },
-        },
-        grep = {
-          exclude = { 'node_modules', '.git', '__pycache__', '*.pyc', '*.egg-info', '.venv' },
-        },
+        files = { exclude = SEARCH_EXCLUDE },
+        grep = { exclude = SEARCH_EXCLUDE },
       },
     },
     -- Lazygit (replaces lazygit.nvim)

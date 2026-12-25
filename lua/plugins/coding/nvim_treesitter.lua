@@ -1,14 +1,39 @@
--- Highlight, edit, and navigate code.
---
--- This is the `main` branch of nvim-treesitter: a rewrite that only installs
--- parsers and queries. There is no `nvim-treesitter.configs` module any more;
--- highlighting and indent are switched on per buffer below. The old `master`
--- branch is frozen and does not support Neovim 0.12.
---
+-- Highlight, edit, and navigate code (`main` branch: parser/query installer only;
+-- highlighting and indent are enabled per buffer below).
 -- Needs the `tree-sitter` CLI (0.26.1+) and a C compiler on PATH.
--- A machine that still has the old `master` checkout needs one `:Lazy sync`
--- after pulling this; until then `config` below fails at `ts.install`.
--- Adapted from kickstart.nvim's init.lua.
+local BASE_PARSERS = {
+  'bash',
+  'c',
+  'cpp',
+  'diff',
+  'html',
+  'lua',
+  'luadoc',
+  'markdown',
+  'markdown_inline',
+  'query',
+  'vim',
+  'vimdoc',
+  'python',
+}
+
+---@param buf integer
+---@param lang string
+local function attach_treesitter(buf, lang)
+  -- The buffer can be gone by the time an install finishes.
+  if not vim.api.nvim_buf_is_valid(buf) then
+    return
+  end
+  if not vim.treesitter.language.add(lang) then
+    return
+  end
+  vim.treesitter.start(buf, lang)
+  -- Use treesitter indent only where the language ships an indent query.
+  if vim.treesitter.query.get(lang, 'indents') then
+    vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  end
+end
+
 return {
   'nvim-treesitter/nvim-treesitter',
   branch = 'main',
@@ -17,27 +42,13 @@ return {
   config = function()
     local ts = require 'nvim-treesitter'
 
-    -- Async; a no-op for parsers that are already installed.
-    ts.install { 'bash', 'c', 'cpp', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'python' }
+    -- Defer base-parser check off the synchronous empty-startup path.
+    vim.schedule(function()
+      ts.install(BASE_PARSERS)
+    end)
 
-    ---@param buf integer
-    ---@param lang string
-    local function attach(buf, lang)
-      -- The buffer can be gone by the time an install finishes.
-      if not vim.api.nvim_buf_is_valid(buf) then
-        return
-      end
-      if not vim.treesitter.language.add(lang) then
-        return
-      end
-      vim.treesitter.start(buf, lang)
-      -- Use treesitter indent only where the language ships an indent query.
-      if vim.treesitter.query.get(lang, 'indents') then
-        vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-      end
-    end
-
-    local available = ts.get_available()
+    ---@type string[]?
+    local available
     vim.api.nvim_create_autocmd('FileType', {
       group = vim.api.nvim_create_augroup('treesitter-attach', { clear = true }),
       callback = function(args)
@@ -52,13 +63,14 @@ return {
           return
         end
 
+        available = available or ts.get_available()
         if not vim.tbl_contains(ts.get_installed 'parsers', lang) and vim.tbl_contains(available, lang) then
           -- Install a missing parser the first time its filetype is opened.
           ts.install(lang):await(function()
-            attach(args.buf, lang)
+            attach_treesitter(args.buf, lang)
           end)
         else
-          attach(args.buf, lang)
+          attach_treesitter(args.buf, lang)
         end
       end,
     })

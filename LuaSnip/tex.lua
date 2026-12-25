@@ -1,17 +1,13 @@
 local ls = require 'luasnip'
 local s, t, i, c, f = ls.snippet, ls.text_node, ls.insert_node, ls.choice_node, ls.function_node
 
--- make tex snippets also available in plaintex/latex
-ls.filetype_extend('plaintex', { 'tex' })
-ls.filetype_extend('latex', { 'tex' })
-
 -- label text: lowercase, runs of spaces and non-alphanumerics become '-'
 local function slugify(text)
   local slug = (text or ''):lower():gsub('[^%w]+', '-')
   return slug
 end
 
-ls.add_snippets('tex', {
+return {
   s('enum', {
     t { '\\begin{enumerate}', '\t\\item ' },
     i(1),
@@ -48,4 +44,4 @@ ls.add_snippets('tex', {
     t '}',
     i(0),
   }),
-})
+}
