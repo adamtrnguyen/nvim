@@ -1,0 +1,10 @@
+title = "nvim secret scan"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Non-repo/untracked runtime directories and git metadata"
+paths = [
+    '''(^|/)(\.git|spell|tags)(/|$)''',
+]

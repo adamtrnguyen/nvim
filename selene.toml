@@ -1,4 +1,26 @@
 std = "neovim"
 
+[config]
+high_cyclomatic_complexity = { maximum_complexity = 15 }
+unused_variable = { allow_unused_self = true, ignore_pattern = "^_" }
+
 [lints]
 mixed_table = "allow" # lazy.nvim plugin specs intentionally mix [1] = repo with named keys
+
+deprecated = "deny"
+duplicate_keys = "deny"
+empty_if = "deny"
+empty_loop = "deny"
+global_usage = "deny"
+high_cyclomatic_complexity = "deny"
+if_same_then_else = "deny"
+ifs_same_cond = "deny"
+manual_table_clone = "deny"
+multiple_statements = "deny"
+must_use = "deny"
+parenthese_conditions = "deny"
+shadowing = "deny"
+suspicious_reverse_loop = "deny"
+unbalanced_assignments = "deny"
+unscoped_variables = "deny"
+unused_variable = "deny"

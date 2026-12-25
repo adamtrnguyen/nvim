@@ -1,0 +1,67 @@
+# Commits run the fast local checks below; full `just qa` runs before a push.
+# `prek install` installs both hook types (default_install_hook_types).
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      - id: stylua-check
+        name: stylua format check
+        entry: just fmt-check
+        language: system
+        types: [lua]
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: selene
+        name: selene Lua lint
+        entry: just lint
+        language: system
+        types: [lua]
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: emmylua-check
+        name: emmylua static typecheck
+        entry: just types
+        language: system
+        types: [lua]
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: config-check
+        name: validate QA & lockfile configs
+        entry: just config-check
+        language: system
+        files: '(selene\.toml|neovim\.yml|\.emmyrc\.json|\.stylua\.toml|\.gitleaks\.toml|\.pre-commit-config\.yaml|lazy-lock\.json)$'
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: gitleaks
+        name: gitleaks secret scan (staged changes)
+        entry: gitleaks protect --staged --no-banner --config .gitleaks.toml
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      # Full QA on pre-push: naming `just qa` keeps the hook and justfile in sync.
+      - id: qa
+        name: just qa (fmt-check, lint, types, config-check, secrets, contracts, startup-budget)
+        entry: just qa
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

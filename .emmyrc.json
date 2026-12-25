@@ -5,13 +5,38 @@
     "requirePattern": ["lua/?.lua", "lua/?/init.lua"]
   },
   "strict": {
-    "requirePath": true
+    "requirePath": true,
+    "typeCall": true,
+    "arrayIndex": true,
+    "metaOverrideFileDefine": true,
+    "docBaseConstMatchBaseType": true
   },
   "diagnostics": {
     "globals": ["vim", "Snacks"],
-    "disable": ["unresolved-require"]
+    "disable": ["unresolved-require"],
+    "enables": [
+      "check-field-name",
+      "discard-returns",
+      "global-in-non-module",
+      "iter-variable-reassign",
+      "need-check-nil",
+      "no-unknown",
+      "non-literal-expressions-in-assert",
+      "redefined-local",
+      "unnecessary-assert",
+      "unnecessary-if",
+      "unused"
+    ],
+    "severity": {
+      "deprecated": "warning",
+      "redefined-local": "warning",
+      "unnecessary-assert": "warning",
+      "unnecessary-if": "warning",
+      "unused": "warning"
+    }
   },
   "workspace": {
-    "library": ["$VIMRUNTIME/lua"]
+    "library": ["$VIMRUNTIME/lua"],
+    "ignoreDir": [".git"]
   }
 }
