@@ -1,6 +1,7 @@
 return {
   cmd = { 'ltex-ls-plus' },
-  filetypes = { 'tex', 'plaintex', 'bib', 'markdown', 'text' },
+  -- Restricted off markdown/text so opening notes does not spawn a ~1.46 GiB JVM.
+  filetypes = { 'tex', 'plaintex', 'bib' },
   settings = {
     ltex = {
       language = 'en-US',
